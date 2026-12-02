@@ -54,7 +54,8 @@ jobs:
           rm -rf *
 
           cp -r /tmp/dist/* .
-
+          touch .nojekyll
+          sed -i 's|"/noname.js"|"./noname.js"|g; s|"/node_modules/|"./node_modules/|g; s|"/jit-test.ts"|"./jit-test.ts"|g' index.html
           git add .
           git commit -m "Deploy dist from $GITHUB_SHA"
           git push -f origin build-output
